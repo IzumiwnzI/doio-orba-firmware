@@ -1,5 +1,6 @@
 bin/
 *.bin
+/qmk_firmware/
 __pycache__/
 *.py[cod]
 /memo.txt
