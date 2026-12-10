@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KB16-01 キーマップエディター</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--panel:#fff;--text:#17212b;--muted:#657381;--border:#d8e0e7;--accent:#315fce;--soft:#e9efff;--disabled:#e9ecef}
+@media(prefers-color-scheme:dark){:root{--bg:#11161c;--panel:#1b232c;--text:#edf2f7;--muted:#a4b0bd;--border:#35414d;--accent:#9bb6ff;--soft:#263655;--disabled:#20272e}}
+.card.disabled input,.action.disabled,.action.disabled input{background:var(--disabled);color:var(--muted)}
+.action .label{font-size:.8rem;color:var(--muted);margin-top:4px;min-height:1.2em}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:22px 16px 44px}h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0}h3{font-size:1rem;margin:0 0 8px}.muted{color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}button,.filelabel{font:inherit;border:1px solid var(--border);border-radius:9px;padding:9px 13px;background:var(--panel);color:var(--text);cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}#status{font-size:.85rem;color:var(--muted);margin:8px 0 14px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.tab{padding:10px;text-align:left}.tab strong,.tab span{display:block}.tab span{font-size:.8rem;color:var(--muted)}.tab[aria-selected=true]{border-color:var(--accent);background:var(--soft)}.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.card{min-width:0;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--panel)}.card.knob{background:var(--soft)}.card.disabled{background:var(--disabled)}.pos{font-size:.72rem;color:var(--muted);margin-bottom:5px}.card input,.macro input,.enc input{width:100%;min-width:0;font:inherit;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);padding:6px}.card input.code{font:12px ui-monospace,monospace;margin-top:5px}.card .label{font-size:.8rem;color:var(--muted);margin-top:4px;min-height:1.2em}.encoders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.enc{border:1px solid var(--border);border-radius:11px;padding:12px;min-width:0}.encrow{display:grid;grid-template-columns:1fr 1fr;gap:7px}.enc label,.macro label{display:block;font-size:.76rem;color:var(--muted);margin:6px 0 3px}.macros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.macro{border:1px solid var(--border);border-radius:10px;padding:10px}.macro strong{font-size:.9rem}.macro input{font:12px ui-monospace,monospace}.small{font-size:.8rem;color:var(--muted)}.notice{padding:10px 12px;border-radius:9px;background:var(--soft);font-size:.86rem;margin-top:10px}input[type=file]{display:none}@media(max-width:760px){.encoders{grid-template-columns:1fr}.panel{padding:11px}.grid{gap:4px}.card{padding:5px 3px}.card input{font-size:.76rem;padding:4px}.card input.code{font-size:.65rem}.macros{grid-template-columns:1fr}}@media(max-width:460px){main{padding:14px 8px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:3px}.card .pos{font-size:.62rem}.card .label{font-size:.68rem}}
+</style></head><body><main>
+<h1>KB16-01 キーマップエディター</h1><p class="muted">JSONを読み込み、レイヤーごとのキー16個・エンコーダー3個・マクロを編集して保存できます。</p>
+<div class="toolbar">
+<button class="primary" id="open">JSONを開く（読み書き許可）</button>
+<button id="save" disabled>JSONへ保存</button>
+<button id="saveas" disabled>JSONを別名保存</button>
+<button id="reload" disabled>ファイルから再読込</button>
+<label class="filelabel" for="fallback">ファイル選択（互換用）</label><input id="fallback" type="file" accept=".json,application/json">
+</div>
+<div id="status">まず「JSONを開く」で、編集したいJSONを選択してください。Chrome / Edgeでは保存先ファイルへの書き戻しと外部変更の検知に対応します。</div>
+<nav id="layer-tabs" class="tabs" role="tablist" aria-label="レイヤー"></nav>
+<section class="panel"><div class="head"><h2 id="layer-title"></h2><span class="small">キー16個の割り当て</span></div><div id="keys" class="grid"></div><p class="small">ここには通常キー16個を表示します。エンコーダーの押し込みと回転操作は下のエンコーダー欄で編集します。</p></section>
+<section class="panel"><div class="head"><h2>エンコーダー（押し込み・回転）</h2><span class="small" id="enc-layer"></span></div><div id="encoders" class="encoders"></div></section>
+<section class="panel"><div class="head"><h2>マクロ</h2><span class="small">編集した内容はJSONの macros 配列に保存</span></div><div id="macros" class="macros"></div></section>
+<div class="notice">自動更新：このページでの編集は表示に即時反映されます。ファイルへの書き込みは「JSONへ保存」を押してください。外部でJSONが変更された場合は約2秒ごとに確認し、未保存の編集がないときに表示へ取り込みます。</div>
+<footer class="small" style="margin-top:14px">ブラウザーのセキュリティ上、HTMLが同じフォルダーのJSONを勝手に読み書きすることはできません。ファイル選択とアクセス許可が必要です。ファイル選択の互換モードでは読み込みのみとなり、保存は別名ダウンロードです。</footer>
+</main>
+<script>
+const names=["基本","ショートカット","Affinity","その他"];
+const labels={
+    "TO(0)":"L0へ切替","TO(1)":"L1へ切替","TO(2)":"L2へ切替","TO(3)":"L3へ切替",
+    "KC_ESC":"Esc","KC_TAB":"Tab","KC_BSPC":"Backspace","KC_DEL":"Delete",
+    "KC_LSFT":"Shift","KC_LCTL":"Control","KC_LALT":"Alt","KC_ENT":"Enter",
+    "KC_UP":"↑","KC_DOWN":"↓","KC_LEFT":"←","KC_RGHT":"→",
+    "KC_BSLS":"バックスラッシュ","KC_RBRC":"右角括弧 ]",
+    "MACRO(0)":"Alt↓+Shift+Tab",
+    "MACRO(1)":"Alt+Tab",
+    "MACRO(2)":"Alt↑",
+    "MACRO(3)":"Ctrl+K→Ctrl+L",
+    "S(C(KC_V))":"Shift+Ctrl+V",
+    "A(KC_LEFT)":"Alt+左","A(KC_RGHT)":"Alt+右",
+    "KC_HOME":"Home",
+    "KC_END":"End",
+    "KC_MS_WH_UP":"ホイール上",
+    "KC_MS_WH_DOWN":"ホイール下",
+    "KC_MS_BTN3":"中クリック",
+    "C(KC_PGUP)":"Ctrl+PageUp","C(KC_PGDN)":"Ctrl+PageDown",
+    "KC_VOLU":"音量UP","KC_VOLD":"音量DOWN",
+    "G(KC_PSCR)":"Win+PrintScreen",
+    "LSG(KC_S)":"Win+Shift+S",
+    "KC_NO":"無効",
+    "KC_TRNS":"透過",
+    "KC_F1":"F1","KC_F2":"F2","KC_F3":"F3","KC_F4":"F4","KC_F5":"F5","KC_F6":"F6","KC_F7":"F7","KC_F8":"F8","KC_F9":"F9","KC_F10":"F10","KC_F11":"F11","KC_F12":"F12",
+    "KC_A":"A","KC_B":"B","KC_C":"C","KC_D":"D","KC_E":"E","KC_F":"F","KC_G":"G","KC_H":"H","KC_I":"I","KC_J":"J","KC_K":"K","KC_L":"L","KC_M":"M","KC_N":"N","KC_O":"O","KC_P":"P","KC_Q":"Q","KC_R":"R","KC_S":"S","KC_T":"T","KC_U":"U","KC_V":"V","KC_W":"W","KC_X":"X","KC_Y":"Y","KC_Z":"Z",
+    "C(KC_A)":"Ctrl+A","C(KC_B)":"Ctrl+B","C(KC_C)":"Ctrl+C","C(KC_D)":"Ctrl+D","C(KC_E)":"Ctrl+E","C(KC_F)":"Ctrl+F","C(KC_G)":"Ctrl+G","C(KC_H)":"Ctrl+H","C(KC_I)":"Ctrl+I","C(KC_J)":"Ctrl+J","C(KC_K)":"Ctrl+K","C(KC_L)":"Ctrl+L","C(KC_M)":"Ctrl+M","C(KC_N)":"Ctrl+N","C(KC_O)":"Ctrl+O","C(KC_P)":"Ctrl+P","C(KC_Q)":"Ctrl+Q","C(KC_R)":"Ctrl+R","C(KC_S)":"Ctrl+S","C(KC_T)":"Ctrl+T","C(KC_U)":"Ctrl+U","C(KC_V)":"Ctrl+V","C(KC_W)":"Ctrl+W","C(KC_X)":"Ctrl+X","C(KC_Y)":"Ctrl+Y","C(KC_Z)":"Ctrl+Z",
+    "C(KC_SLSH)":"Ctrl+/",
+};
+let data=null, handle=null, layer=0, dirty=false, lastStamp=null, poller=null;
+const $=id=>document.getElementById(id);
+function status(s){$("status").textContent=s}
+function parseJSON(text){const d=JSON.parse(text);if(!Array.isArray(d.layers)||!Array.isArray(d.encoders)||!Array.isArray(d.macros))throw Error("layers / encoders / macros 配列を持つKB16 JSONではありません");return d}
+function markDirty(){dirty=true;$("save").disabled=!handle;$("saveas").disabled=false;status("未保存の変更があります。保存ボタンでJSONへ書き戻してください。")}
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function renderLayerTabs(){
+ const root=$("layer-tabs");root.replaceChildren();
+ names.forEach((name,index)=>{const button=el("button","tab");button.type="button";button.dataset.layer=index;button.setAttribute("aria-selected",index===layer);const number=el("strong","",`L${index}`);const label=el("span","",name);button.append(number,label);button.addEventListener("click",()=>{layer=index;render()});root.append(button)});
+}
+function render(){
+ document.querySelectorAll(".tab").forEach(b=>{const on=+b.dataset.layer===layer;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ $("layer-title").textContent=`L${layer}：${names[layer]||"レイヤー"}`;
+ $("enc-layer").textContent=`L${layer}：${names[layer]||"レイヤー"}`;
+ if(!data)return;
+ const keys=$("keys");keys.style.gridTemplateColumns="repeat(4,minmax(0,1fr))";keys.replaceChildren();const arr=data.layers[layer]||[];
+ const keyIndexes=[0,1,2,3,5,6,7,8,10,11,12,13,15,16,17,18];
+ keyIndexes.forEach((dataIndex,i)=>{const code=arr[dataIndex]??"KC_TRNS";const card=el("div","card"+(code==="KC_NO"?" disabled":""));
+ const pos=el("div","pos",`キー${i+1}`);
+ const inp=el("input");inp.value=code;inp.setAttribute("aria-label",pos.textContent+"のキーコード");inp.addEventListener("input",()=>{data.layers[layer][dataIndex]=inp.value;card.classList.toggle("disabled",inp.value==="KC_NO");label.textContent=labels[inp.value]||"カスタム／未登録コード";markDirty()});
+ const label=el("div","label",labels[code]||"カスタム／未登録コード");card.append(pos,inp,label);keys.append(card)});
+ renderEncoders();renderMacros();
+}
+function renderEncoders(){
+ const root=$("encoders");root.replaceChildren();
+ ["小ノブA","小ノブB","大ノブ"].forEach((name,idx)=>{const card=el("div","enc");card.append(el("h3","",name));
+ const pressIndex=[4,9,14][idx];const pressWrap=el("div","action");pressWrap.append(el("label","","押し込み"));const pressInput=el("input");pressInput.value=(data.layers[layer]||[])[pressIndex]??"KC_TRNS";const pressDescription=el("div","label",labels[pressInput.value]||"カスタム／未登録コード");pressWrap.classList.toggle("disabled",pressInput.value==="KC_NO");pressInput.setAttribute("aria-label",`${name}の押し込み`);pressInput.addEventListener("input",()=>{data.layers[layer][pressIndex]=pressInput.value;pressWrap.classList.toggle("disabled",pressInput.value==="KC_NO");pressDescription.textContent=labels[pressInput.value]||"カスタム／未登録コード";markDirty()});pressWrap.append(pressInput,pressDescription);
+ const row=el("div","encrow");
+ const pair=(data.encoders[idx]||[])[layer]||["KC_TRNS","KC_TRNS"];
+ ["左回転","右回転"].forEach((dir,j)=>{const wrap=el("div","action");wrap.append(el("label","",dir));const inp=el("input");inp.value=pair[j]??"KC_TRNS";const description=el("div","label",labels[inp.value]||"カスタム／未登録コード");wrap.classList.toggle("disabled",inp.value==="KC_NO");inp.setAttribute("aria-label",`${name}の${dir}`);inp.addEventListener("input",()=>{if(!data.encoders[idx])data.encoders[idx]=Array.from({length:4},()=>["KC_TRNS","KC_TRNS"]);while(data.encoders[idx].length<4)data.encoders[idx].push(["KC_TRNS","KC_TRNS"]);data.encoders[idx][layer][j]=inp.value;wrap.classList.toggle("disabled",inp.value==="KC_NO");description.textContent=labels[inp.value]||"カスタム／未登録コード";markDirty()});wrap.append(inp,description);row.append(wrap)});card.append(row,pressWrap);const purpose=layer===0?["アプリ切替","ブラウザーのタブ切替","スクロール"][idx]:"このレイヤーの回転割り当て";card.append(el("p","small",purpose));root.append(card)});
+}
+function renderMacros(){const root=$("macros");root.replaceChildren();data.macros.forEach((macro,i)=>{const card=el("div","macro");card.append(el("strong","",`MACRO(${i})`));const inp=el("input");inp.value=macro;inp.setAttribute("aria-label",`MACRO(${i})の内容`);inp.addEventListener("input",()=>{data.macros[i]=inp.value;markDirty()});card.append(el("label","","マクロ記法"),inp);root.append(card)})}
+async function stamp(){if(!handle)return;try{const f=await handle.getFile();return `${f.lastModified}:${f.size}`}catch{return null}}
+async function loadHandle(){if(!window.showOpenFilePicker){status("このブラウザーは直接ファイル読み書きに未対応です。下の互換用ファイル選択を使ってください。");return}
+ try{const [h]=await showOpenFilePicker({id:"kb16-json",multiple:false,types:[{description:"KB16 JSON",accept:{"application/json":[".json"]}}]});const file=await h.getFile();data=parseJSON(await file.text());handle=h;dirty=false;lastStamp=await stamp();$("save").disabled=false;$("saveas").disabled=false;$("reload").disabled=false;render();status(`読み込み済み：${file.name}。このファイルへの保存と外部変更の監視が有効です。`);if(poller)clearInterval(poller);poller=setInterval(checkExternal,2000)}catch(e){if(e.name!=="AbortError")status("読み込み失敗："+e.message)}}
+async function save(){if(!data)return;const blob=JSON.stringify(data,null,2)+"\n";if(handle){try{const w=await handle.createWritable();await w.write(blob);await w.close();dirty=false;lastStamp=await stamp();$("save").disabled=false;status("保存しました。JSONファイルを更新しました。")}catch(e){status("保存失敗："+e.message)}}else download(blob,"kb16_keymap.json")}
+function download(text,name){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function checkExternal(){if(!handle)return;const s=await stamp();if(s&&s!==lastStamp){lastStamp=s;if(dirty){status("ファイル外部変更を検知しましたが、未保存の編集があるため自動再読込を保留しています。保存または再読込を選んでください。");return}try{data=parseJSON(await (await handle.getFile()).text());render();status("外部でのJSON変更を検知し、表示を自動更新しました。")}catch(e){status("外部変更後のJSONを読み込めません："+e.message)}}}
+async function reload(){if(!handle)return;try{data=parseJSON(await(await handle.getFile()).text());dirty=false;lastStamp=await stamp();render();status("ファイルから再読込しました。未保存の変更は破棄されました。")}catch(e){status("再読込失敗："+e.message)}}
+$("open").addEventListener("click",loadHandle);$("save").addEventListener("click",save);$("saveas").addEventListener("click",()=>{if(data)download(JSON.stringify(data,null,2)+"\n","kb16_keymap.json")});$("reload").addEventListener("click",reload);
+$("fallback").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{data=parseJSON(await f.text());handle=null;dirty=false;$("save").disabled=true;$("saveas").disabled=false;$("reload").disabled=true;if(poller)clearInterval(poller);render();status(`${f.name} を読み込みました。互換モードのため、保存は「JSONを別名保存」でダウンロードしてください。`)}catch(err){status("JSON読み込み失敗："+err.message)}e.target.value=""});
+renderLayerTabs();
+render();
+</script></body></html>

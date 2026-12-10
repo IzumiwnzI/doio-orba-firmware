@@ -1,0 +1,1 @@
+bd5f81fa77a9ea04c66a303fbb38c78ccc431362cd793821a5a930251eb5839c  doio_kb16_rev2_orba.bin

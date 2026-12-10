@@ -1,0 +1,8 @@
+bin/
+*.bin
+__pycache__/
+*.py[cod]
+assets/oled_frames/
+assets/*.gif
+assets/gifs/*.gif
+!assets/gifs/test-pattern-right-inset-10px-8step-fill.gif

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Orba ファームウェア手順書</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f7f4;
+      --surface: #fff;
+      --ink: #202b2a;
+      --muted: #526461;
+      --rule: #d7e0dc;
+      --accent: #176f65;
+      --code: #eaf1ee;
+      --stripe: #f4f8f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.75 "Yu Gothic UI", "Meiryo", sans-serif;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 56px);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgb(26 58 49 / 7%);
+    }
+    h1, h2 { line-height: 1.35; }
+    h1 { margin: 0 0 12px; font-size: 2rem; }
+    h2 {
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 1.35rem;
+    }
+    p { margin: 12px 0; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
+    p code, li code, td code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--code);
+      overflow-wrap: anywhere;
+    }
+    pre {
+      overflow-x: auto;
+      margin: 16px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: #f2f6f4;
+      line-height: 1.6;
+    }
+    table {
+      width: 100%;
+      margin: 16px 0 22px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 9px 12px;
+      border: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    th { background: #eaf1ee; }
+    tbody tr:nth-child(even) { background: var(--stripe); }
+    ol, ul { padding-left: 1.5rem; }
+    li { padding-left: 3px; }
+    @media (max-width: 640px) {
+      body { padding: 12px 8px 28px; font-size: 15px; }
+      main { padding: 22px 16px; }
+      h1 { font-size: 1.65rem; }
+      table { display: block; overflow-x: auto; white-space: normal; }
+      th, td { min-width: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Orba ファームウェア手順書</h1>
+    <p>DOIO KB16-01 rev2のビルド、書き込み、OLED・LED・VIA設定をまとめています。</p>
+    <p>Markdown版: <a href="FIRMWARE-GUIDE.md">FIRMWARE-GUIDE.md</a></p>
+
+    <h2>ビルドと書き込み</h2>
+    <p>QMK MSYSでこのリポジトリに移動し、表示したいOLEDモードに合わせて実行します。</p>
+    <pre><code>bash ./build.sh --life-game
+bash ./build.sh --gif my-animation.gif
+bash ./build.sh --langton-ant</code></pre>
+    <p>引数を省略した場合も <code>--life-game</code> を指定した場合も、ビット並列化したライフゲームを表示します。GIFは <code>assets/gifs/</code> に置き、ファイル名だけ指定してください。<code>--gif</code> の後に名前を省略すると、<code>build.sh</code> の <code>GIF_NAME</code> が使われます。ラングトンの蟻の数は <code>build.sh</code> 冒頭の <code>LANGTON_ANT_COUNT</code> で設定し、初期値は1匹です（1〜255匹）。実行後に <code>Hit enter :</code> と表示されたらEnterキーを押して続行します。生成先はリポジトリ直下で、ファイル名は <code>build.sh</code> 冒頭の <code>BIN_NAME</code> で設定します。</p>
+    <p>生成された <code>.bin</code> をQMK Toolboxで書き込みます。</p>
+    <ol>
+      <li>QMK Toolboxを起動し、生成された <code>.bin</code> を選択します。</li>
+      <li><strong>AutoFlash</strong> にチェックを入れます。</li>
+      <li>KB16の左上キーを押しながらUSBケーブルを接続します。</li>
+    </ol>
+    <p>QMK本体やQMK CLIをまだ取得していない環境では、初回ビルド時にインターネット接続が必要です。GIFモードではPythonとPillowも使います。Pillowがない場合は、QMK MSYSで <code>python -m pip install pillow</code> を実行してください。</p>
+
+    <h2>表示モードと初期設定</h2>
+    <p>ライフゲームはOLEDの左118×32ピクセルに表示し、右端10ピクセルを空けます。盤面の端は上下左右でつながり、Conwayのライフゲームのルールで更新します。開始時は約22%のセルを生存状態にし、各世代の開始時に生存率が12%未満なら8セル、12%以上20%未満なら5セル、20%以上42%以下なら2セルを追加します。42%を超えると追加しません。</p>
+    <p>ライフゲームは盤面を行ごとにビットパックし、近傍セルの生死をビット演算で並列に数えます。描画も8×8タイル単位のビット転置でOLED形式へ変換します。</p>
+    <p>ラングトンの蟻はOLEDの左118×32ピクセルを盤面に使います。白いセルでは右、黒いセルでは左に向きを変えてセルの色を反転し、1セル進みます。盤面の端は上下左右でつながるトーラス境界です。蟻の数は <code>build.sh</code> の <code>LANGTON_ANT_COUNT</code> で指定します。OLEDのFPS設定（1、2、4、8、16、24 FPS）がセル更新速度になり、Fn2レイヤーのOLED FPSキーで調整できます。</p>
+    <p>以下はソースコードの初期値です。VIAで保存済みの値がある場合は、そちらが使われます。</p>
+    <table>
+      <thead><tr><th>設定</th><th>初期値</th><th>動作</th></tr></thead>
+      <tbody>
+        <tr><td>OLEDモード</td><td>ライフゲーム</td><td><code>--gif</code> でGIF、<code>--langton-ant</code> でラングトンの蟻を表示します。</td></tr>
+        <tr><td><code>OLED_ANIMATION_FPS</code></td><td>1 FPS</td><td>VIAでは1、2、4、8、16、24 FPSから選択できます。</td></tr>
+        <tr><td><code>LANGTON_ANT_COUNT</code></td><td>1匹</td><td><code>build.sh</code> の値を変更して、ラングトンの蟻の数を1〜255匹で指定します。</td></tr>
+        <tr><td><code>OLED_BRIGHTNESS</code></td><td>0</td><td>OLEDの明るさ。VIAのOLEDメニューで0〜255に変更できます。</td></tr>
+        <tr><td><code>ORBA_OLED_IDLE_TIMEOUT_MS</code></td><td>240000 ms（4分）</td><td>無操作が続くとOLEDを消灯し、アニメーションも停止します。</td></tr>
+        <tr><td><code>OLED_TIMEOUT</code></td><td>0</td><td>QMK標準のOLEDタイムアウトは無効ですが、上記の独自タイムアウトは動作します。</td></tr>
+        <tr><td><code>OLED_UPDATE_PROCESS_LIMIT</code></td><td>16</td><td>1回のOLED更新処理で描画するブロック数の上限です。</td></tr>
+        <tr><td><code>RGB_MATRIX_MAXIMUM_BRIGHTNESS</code></td><td>150</td><td>キー下LEDの最大輝度です。</td></tr>
+        <tr><td><code>RGB_MATRIX_SLEEP</code></td><td>有効</td><td>USBサスペンド中はキー下LEDを消灯します。OLEDもQMK標準処理で消灯し、USB復帰までキー入力は通常処理されません。</td></tr>
+        <tr><td><code>ORBA_RGB_IDLE_TIMEOUT_ENABLED</code></td><td>1（有効）</td><td>無操作時のキー下LED自動消灯を有効にします。</td></tr>
+        <tr><td><code>ORBA_RGB_IDLE_TIMEOUT_MS</code></td><td>360000 ms（6分）</td><td>無操作が続くとキー下LEDを消灯し、次の操作で復帰します。OLEDの消灯時間とは別です。</td></tr>
+        <tr><td><code>ORBA_RGB_LONG_PRESS_MS</code></td><td>450 ms</td><td><code>RGB Layer</code>キーをこの時間以上押すと長押しとして扱います。</td></tr>
+        <tr><td>大型エンコーダー解像度</td><td>4</td><td><code>build.sh</code> で設定。4は1クリックにつき1入力、2は1クリックにつき2入力です。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>VIAで設定する</h2>
+    <ol>
+      <li><a href="https://usevia.app/">usevia.app</a> のSettingsでDesignタブを有効にします。</li>
+      <li>Designタブで <code>via-definition.json</code> をDraft Definitionとして読み込みます。</li>
+      <li>Keymapタブでキーボードに接続します。</li>
+    </ol>
+    <ul>
+      <li><strong>Layer Indicator</strong>: アクティブレイヤーを示すLEDの割り当て、FPS別Color Code（00〜07）、Brightness（0〜255）を設定します。初期色コードは1/2/4/8/16/24 FPSの順に00/01/02/03/04/05、Brightnessは31です。Color Code 00の初期色は<code>#C0FFEE</code>です。レイヤー1はLED 00・04・08・12、レイヤー2はLED 01・05・09・13が初期値で、レイヤー0/3はLED 12/15のままです。各レイヤーの4つのLEDはVIAで変更できます。既存のVIA設定は、従来の4段階の設定を維持し、新しいFPSにはColor Code 04/05を割り当てます。</li>
+      <li><strong>OLED</strong>: Brightness（0〜255）とFPS（1、2、4、8、16、24）を設定します。現在値も表示します。</li>
+      <li><strong>RGB Layer Key</strong>: <code>RGB Layer</code>キーの短押し・長押しの動作を設定します。初期値は短押しでBase/Fn2切り替え、450ms以上の長押しでキー下RGB MatrixのON/OFFです。消灯中にキーを押すと再点灯します。</li>
+      <li><strong>Color Codes</strong>: 8つの色コードの色とBrightnessを設定します。</li>
+      <li><strong>LED RGB</strong>: LED 00〜15それぞれのRed、Green、Blue（各0〜255）を設定します。現行実装は通常のRGB Matrix効果を黒背景に置き換え、個別LED色とアクティブレイヤー表示を描画します。</li>
+      <li><strong>Sequences</strong>: Sequence 00〜03に、それぞれ最大4つの操作を設定します。レイヤー切り替え、OrbaのLED操作、A/B/C/1、Enter、Escape、Tab、Backspace、Space、矢印キーなどを選べます。</li>
+    </ul>
+    <p>LED番号は各キーの行ごとに左から順に割り当てています。</p>
+    <table>
+      <thead><tr><th>キーの行</th><th>LED番号</th></tr></thead>
+      <tbody>
+        <tr><td>上段</td><td>00〜03</td></tr>
+        <tr><td>2段目</td><td>04〜07</td></tr>
+        <tr><td>3段目</td><td>08〜11</td></tr>
+        <tr><td>下段</td><td>12〜15</td></tr>
+      </tbody>
+    </table>
+    <p>Keymapでは、<code>Select Key LED 00</code>〜<code>15</code>で対象LEDを選び、<code>Color 00</code>〜<code>07</code>で選んだ色を適用します。<code>Key LED Toggle</code>は選択中LEDの上書きを切り替え、<code>Key LED Clear</code>はすべてのLED上書きを解除します。<code>Seq. 00</code>〜<code>03</code>を割り当てると、対応するシーケンスを実行できます。</p>
+    <p>VIAで変更したカラーコードやLED設定は再起動後も保持されます。OLED FPSの変更（VIAまたはキー操作）とKeymapのLED色変更は動作中のみ有効です。再起動時は既定FPSになり、LED色は保存済みのLED設定に戻ります。選択中のLED番号は保存されず、起動時はLED 00になります。ファームウェア更新後にVIAのメニューが表示されない場合は、最新のDraft Definitionを読み込み直してください。</p>
+
+    <h2>キーとエンコーダー</h2>
+    <p>4レイヤーの初期キー割り当ては <a href="../via/doio_kb16_01_rev2_custom.layout_2.json">VIAキーマップJSON</a> の <code>layers</code> に合わせています。JSONは各レイヤーを20要素で記録していますが、キーボードの物理キーは19個のため、最後の未使用位置は除いています。<code>MACRO(0)</code>〜<code>MACRO(3)</code>のキー割り当ては含めていますが、マクロの中身はVIAで別途保存する必要があります。1つ目のエンコーダーは全レイヤーで反時計回りにマクロ0、時計回りにマクロ1を呼び出します。2つ目はFn1以外でCtrl+PageUp／Ctrl+PageDown、Fn1でBackslash／Right Bracketです。3つ目はマウスホイール上下で、Fn／Fn2ではBaseレイヤーの動作を引き継ぎます。キー割り当てやレイヤー構成は <code>keymap/keymap.c</code> で変更します。</p>
+    <p>QMK標準の<code>RM_TOGG</code>（RGB Matrix ON/OFF）、<code>RM_NEXT</code>（効果切替）、<code>RM_SPDD</code>/<code>RM_SPDU</code>（速度）、<code>RM_SATD</code>/<code>RM_SATU</code>（彩度）、<code>RM_VALD</code>/<code>RM_VALU</code>（明るさ）は、設定変更をEEPROMに保存するキーコードです。現在の初期4レイヤーには割り当てていません。VIAでこれらを割り当てて使う場合、QMKは更新をまとめて遅延保存することがあるため、キーを押した回数と実際の書き込み回数は一致しません。OLED FPSキーとOrbaのColorキーによる変更はEEPROMに保存しません。</p>
+
+    <h2>ホスト連携</h2>
+    <p>LED操作はVIA raw-HIDまたはUSB-MIDI SysExから行えます。SysExのRGB値は0〜127で指定し、ファームウェアが0〜254に拡大します。</p>
+    <table>
+      <thead><tr><th>SysExコマンド</th><th>動作</th></tr></thead>
+      <tbody>
+        <tr><td><code>F0 7D 4F 01 &lt;led&gt; &lt;r&gt; &lt;g&gt; &lt;b&gt; F7</code></td><td>LEDを設定</td></tr>
+        <tr><td><code>F0 7D 4F 02 &lt;led&gt; F7</code></td><td>指定LEDの上書きを解除</td></tr>
+        <tr><td><code>F0 7D 4F 03 F7</code></td><td>すべてのLED上書きを解除</td></tr>
+        <tr><td><code>F0 7D 4F 10 &lt;line&gt; &lt;text...&gt; F7</code></td><td>OLEDテキストを受信（行0〜3、各最大21文字）</td></tr>
+        <tr><td><code>F0 7D 4F 11 F7</code></td><td>OLEDテキストを消去</td></tr>
+      </tbody>
+    </table>
+    <p>OLEDテキストの受信処理はありますが、現在の描画処理ではテキストをOLEDに表示しません。</p>
+  </main>
+</body>
+</html>

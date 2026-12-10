@@ -1,0 +1,419 @@
+{
+  "name": "DOIO KB16-01 rev2 Custom",
+  "vendorId": "0xD010",
+  "productId": "0x1601",
+  "firmwareVersion": 13,
+  "matrix": {
+    "rows": 4,
+    "cols": 5
+  },
+  "customKeycodes": [
+    { "name": "Key LED Clear", "title": "Clear all LED overrides", "shortName": "LED CLR" },
+    { "name": "Select Key LED 00", "title": "Select LED 00", "shortName": "SEL 00" },
+    { "name": "Select Key LED 01", "title": "Select LED 01", "shortName": "SEL 01" },
+    { "name": "Select Key LED 02", "title": "Select LED 02", "shortName": "SEL 02" },
+    { "name": "Select Key LED 03", "title": "Select LED 03", "shortName": "SEL 03" },
+    { "name": "Select Key LED 04", "title": "Select LED 04", "shortName": "SEL 04" },
+    { "name": "Select Key LED 05", "title": "Select LED 05", "shortName": "SEL 05" },
+    { "name": "Select Key LED 06", "title": "Select LED 06", "shortName": "SEL 06" },
+    { "name": "Select Key LED 07", "title": "Select LED 07", "shortName": "SEL 07" },
+    { "name": "Select Key LED 08", "title": "Select LED 08", "shortName": "SEL 08" },
+    { "name": "Select Key LED 09", "title": "Select LED 09", "shortName": "SEL 09" },
+    { "name": "Select Key LED 10", "title": "Select LED 10", "shortName": "SEL 10" },
+    { "name": "Select Key LED 11", "title": "Select LED 11", "shortName": "SEL 11" },
+    { "name": "Select Key LED 12", "title": "Select LED 12", "shortName": "SEL 12" },
+    { "name": "Select Key LED 13", "title": "Select LED 13", "shortName": "SEL 13" },
+    { "name": "Select Key LED 14", "title": "Select LED 14", "shortName": "SEL 14" },
+    { "name": "Select Key LED 15", "title": "Select LED 15", "shortName": "SEL 15" },
+    { "name": "Color\n00", "title": "Apply color code 00", "shortName": "COLOR 00" },
+    { "name": "Color\n01", "title": "Apply color code 01", "shortName": "COLOR 01" },
+    { "name": "Color\n02", "title": "Apply color code 02", "shortName": "COLOR 02" },
+    { "name": "Color\n03", "title": "Apply color code 03", "shortName": "COLOR 03" },
+    { "name": "Color\n04", "title": "Apply color code 04", "shortName": "COLOR 04" },
+    { "name": "Color\n05", "title": "Apply color code 05", "shortName": "COLOR 05" },
+    { "name": "Color\n06", "title": "Apply color code 06", "shortName": "COLOR 06" },
+    { "name": "Color\n07", "title": "Apply color code 07", "shortName": "COLOR 07" },
+    { "name": "Key LED\nToggle", "title": "Toggle selected LED", "shortName": "LED TOG" },
+    { "name": "Seq. 00", "title": "Run Orba sequence 00", "shortName": "SEQ 00" },
+    { "name": "Seq. 01", "title": "Run Orba sequence 01", "shortName": "SEQ 01" },
+    { "name": "Seq. 02", "title": "Run Orba sequence 02", "shortName": "SEQ 02" },
+    { "name": "Seq. 03", "title": "Run Orba sequence 03", "shortName": "SEQ 03" },
+    { "name": "RGB Layer", "title": "Customizable tap and hold actions", "shortName": "RGB LYR" },
+    { "name": "OLED FPS\nDown", "title": "Decrease OLED animation speed to the previous level", "shortName": "FPS -" },
+    { "name": "OLED FPS\nUp", "title": "Increase OLED animation speed to the next level", "shortName": "FPS +" }
+  ],
+  "keycodes": ["qmk_rgb_matrix_keycodes"],
+  "menus": [
+    "qmk_rgb_matrix",
+    {
+      "label": "Layer Indicator",
+      "content": [
+        {
+          "label": "Active Layer LED",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_layer_indicator_brightness", 66, 82, 0] },
+            { "label": "Color Code at 1 FPS", "type": "dropdown", "options": ["Color 00", "Color 01", "Color 02", "Color 03", "Color 04", "Color 05", "Color 06", "Color 07"], "content": ["id_orba_layer_indicator_color_code_1fps", 66, 84, 0, 0] },
+            { "label": "Color Code at 2 FPS", "type": "dropdown", "options": ["Color 00", "Color 01", "Color 02", "Color 03", "Color 04", "Color 05", "Color 06", "Color 07"], "content": ["id_orba_layer_indicator_color_code_2fps", 66, 106, 0, 0] },
+            { "label": "Color Code at 4 FPS", "type": "dropdown", "options": ["Color 00", "Color 01", "Color 02", "Color 03", "Color 04", "Color 05", "Color 06", "Color 07"], "content": ["id_orba_layer_indicator_color_code_4fps", 66, 107, 0, 0] },
+            { "label": "Color Code at 8 FPS", "type": "dropdown", "options": ["Color 00", "Color 01", "Color 02", "Color 03", "Color 04", "Color 05", "Color 06", "Color 07"], "content": ["id_orba_layer_indicator_color_code_8fps", 66, 108, 0, 0] },
+            { "label": "Color Code at 16 FPS", "type": "dropdown", "options": ["Color 00", "Color 01", "Color 02", "Color 03", "Color 04", "Color 05", "Color 06", "Color 07"], "content": ["id_orba_layer_indicator_color_code_16fps", 66, 109, 0, 0] },
+            { "label": "Color Code at 24 FPS", "type": "dropdown", "options": ["Color 00", "Color 01", "Color 02", "Color 03", "Color 04", "Color 05", "Color 06", "Color 07"], "content": ["id_orba_layer_indicator_color_code_24fps", 66, 110, 0, 0] }
+          ]
+        },
+        {
+              "label": "Layer 0",
+              "content": [
+                { "label": "LED 1", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_0_led_0", 66, 112, 0, 0] },
+                { "label": "LED 2", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_0_led_1", 66, 113, 0, 0] },
+                { "label": "LED 3", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_0_led_2", 66, 114, 0, 0] },
+                { "label": "LED 4", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_0_led_3", 66, 115, 0, 0] }
+              ]
+            },
+            {
+              "label": "Layer 1",
+              "content": [
+                { "label": "LED 1", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_1_led_0", 66, 116, 0, 0] },
+                { "label": "LED 2", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_1_led_1", 66, 117, 0, 0] },
+                { "label": "LED 3", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_1_led_2", 66, 118, 0, 0] },
+                { "label": "LED 4", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_1_led_3", 66, 119, 0, 0] }
+              ]
+            },
+            {
+              "label": "Layer 2",
+              "content": [
+                { "label": "LED 1", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_2_led_0", 66, 120, 0, 0] },
+                { "label": "LED 2", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_2_led_1", 66, 121, 0, 0] },
+                { "label": "LED 3", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_2_led_2", 66, 122, 0, 0] },
+                { "label": "LED 4", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_2_led_3", 66, 123, 0, 0] }
+              ]
+            },
+            {
+              "label": "Layer 3",
+              "content": [
+                { "label": "LED 1", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_3_led_0", 66, 124, 0, 0] },
+                { "label": "LED 2", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_3_led_1", 66, 125, 0, 0] },
+                { "label": "LED 3", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_3_led_2", 66, 126, 0, 0] },
+                { "label": "LED 4", "type": "dropdown", "options": ["Off", "LED 00", "LED 01", "LED 02", "LED 03", "LED 04", "LED 05", "LED 06", "LED 07", "LED 08", "LED 09", "LED 10", "LED 11", "LED 12", "LED 13", "LED 14", "LED 15"], "content": ["id_orba_layer_3_led_3", 66, 127, 0, 0] }
+              ]
+            }
+      ]
+    },
+    {
+      "label": "OLED",
+      "content": [
+        {
+          "label": "Display",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_oled_brightness", 66, 86, 0] },
+            { "label": "Current Brightness", "type": "label", "content": ["id_orba_oled_brightness_label", 66, 90] },
+            { "label": "FPS level", "type": "dropdown", "options": ["Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8"], "content": ["id_orba_oled_fps", 66, 88, 0] },
+            { "label": "Current FPS", "type": "label", "content": ["id_orba_oled_fps_label", 66, 92] }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "RGB Layer Key",
+      "content": [
+        {
+          "label": "Orba RGB Layer",
+          "content": [
+            { "label": "Short Press", "type": "dropdown", "options": ["None", "Toggle Base/Fn2"], "content": ["id_orba_rgb_layer_tap_action", 66, 98, 0] },
+            { "label": "Long Press", "type": "dropdown", "options": ["None", "Toggle RGB Matrix"], "content": ["id_orba_rgb_layer_hold_action", 66, 100, 0] }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Color Codes",
+      "content": [
+        {
+          "label": "Color 00",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_00_brightness", 66, 50, 0] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_00_color", 66, 48, 0] }
+          ]
+        },
+        {
+          "label": "Color 01",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_01_brightness", 66, 50, 1] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_01_color", 66, 48, 1] }
+          ]
+        },
+        {
+          "label": "Color 02",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_02_brightness", 66, 50, 2] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_02_color", 66, 48, 2] }
+          ]
+        },
+        {
+          "label": "Color 03",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_03_brightness", 66, 50, 3] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_03_color", 66, 48, 3] }
+          ]
+        },
+        {
+          "label": "Color 04",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_04_brightness", 66, 50, 4] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_04_color", 66, 48, 4] }
+          ]
+        },
+        {
+          "label": "Color 05",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_05_brightness", 66, 50, 5] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_05_color", 66, 48, 5] }
+          ]
+        },
+        {
+          "label": "Color 06",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_06_brightness", 66, 50, 6] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_06_color", 66, 48, 6] }
+          ]
+        },
+        {
+          "label": "Color 07",
+          "content": [
+            { "label": "Brightness", "type": "range", "options": [0, 255], "content": ["id_orba_code_07_brightness", 66, 50, 7] },
+            { "label": "Color", "type": "color", "content": ["id_orba_code_07_color", 66, 48, 7] }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "LED RGB",
+      "content": [
+        {
+          "label": "LED 00",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_00_red", 66, 32, 0] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_00_red_value", 66, 102, 0] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_00_green", 66, 33, 0] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_00_green_value", 66, 103, 0] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_00_blue", 66, 34, 0] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_00_blue_value", 66, 104, 0] }
+          ]
+        },
+        {
+          "label": "LED 01",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_01_red", 66, 32, 1] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_01_red_value", 66, 102, 1] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_01_green", 66, 33, 1] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_01_green_value", 66, 103, 1] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_01_blue", 66, 34, 1] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_01_blue_value", 66, 104, 1] }
+          ]
+        },
+        {
+          "label": "LED 02",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_02_red", 66, 32, 2] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_02_red_value", 66, 102, 2] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_02_green", 66, 33, 2] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_02_green_value", 66, 103, 2] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_02_blue", 66, 34, 2] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_02_blue_value", 66, 104, 2] }
+          ]
+        },
+        {
+          "label": "LED 03",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_03_red", 66, 32, 3] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_03_red_value", 66, 102, 3] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_03_green", 66, 33, 3] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_03_green_value", 66, 103, 3] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_03_blue", 66, 34, 3] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_03_blue_value", 66, 104, 3] }
+          ]
+        },
+        {
+          "label": "LED 04",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_04_red", 66, 32, 4] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_04_red_value", 66, 102, 4] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_04_green", 66, 33, 4] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_04_green_value", 66, 103, 4] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_04_blue", 66, 34, 4] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_04_blue_value", 66, 104, 4] }
+          ]
+        },
+        {
+          "label": "LED 05",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_05_red", 66, 32, 5] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_05_red_value", 66, 102, 5] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_05_green", 66, 33, 5] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_05_green_value", 66, 103, 5] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_05_blue", 66, 34, 5] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_05_blue_value", 66, 104, 5] }
+          ]
+        },
+        {
+          "label": "LED 06",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_06_red", 66, 32, 6] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_06_red_value", 66, 102, 6] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_06_green", 66, 33, 6] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_06_green_value", 66, 103, 6] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_06_blue", 66, 34, 6] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_06_blue_value", 66, 104, 6] }
+          ]
+        },
+        {
+          "label": "LED 07",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_07_red", 66, 32, 7] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_07_red_value", 66, 102, 7] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_07_green", 66, 33, 7] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_07_green_value", 66, 103, 7] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_07_blue", 66, 34, 7] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_07_blue_value", 66, 104, 7] }
+          ]
+        },
+        {
+          "label": "LED 08",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_08_red", 66, 32, 8] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_08_red_value", 66, 102, 8] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_08_green", 66, 33, 8] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_08_green_value", 66, 103, 8] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_08_blue", 66, 34, 8] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_08_blue_value", 66, 104, 8] }
+          ]
+        },
+        {
+          "label": "LED 09",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_09_red", 66, 32, 9] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_09_red_value", 66, 102, 9] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_09_green", 66, 33, 9] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_09_green_value", 66, 103, 9] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_09_blue", 66, 34, 9] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_09_blue_value", 66, 104, 9] }
+          ]
+        },
+        {
+          "label": "LED 10",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_10_red", 66, 32, 10] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_10_red_value", 66, 102, 10] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_10_green", 66, 33, 10] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_10_green_value", 66, 103, 10] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_10_blue", 66, 34, 10] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_10_blue_value", 66, 104, 10] }
+          ]
+        },
+        {
+          "label": "LED 11",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_11_red", 66, 32, 11] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_11_red_value", 66, 102, 11] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_11_green", 66, 33, 11] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_11_green_value", 66, 103, 11] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_11_blue", 66, 34, 11] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_11_blue_value", 66, 104, 11] }
+          ]
+        },
+        {
+          "label": "LED 12",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_12_red", 66, 32, 12] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_12_red_value", 66, 102, 12] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_12_green", 66, 33, 12] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_12_green_value", 66, 103, 12] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_12_blue", 66, 34, 12] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_12_blue_value", 66, 104, 12] }
+          ]
+        },
+        {
+          "label": "LED 13",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_13_red", 66, 32, 13] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_13_red_value", 66, 102, 13] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_13_green", 66, 33, 13] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_13_green_value", 66, 103, 13] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_13_blue", 66, 34, 13] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_13_blue_value", 66, 104, 13] }
+          ]
+        },
+        {
+          "label": "LED 14",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_14_red", 66, 32, 14] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_14_red_value", 66, 102, 14] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_14_green", 66, 33, 14] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_14_green_value", 66, 103, 14] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_14_blue", 66, 34, 14] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_14_blue_value", 66, 104, 14] }
+          ]
+        },
+        {
+          "label": "LED 15",
+          "content": [
+            { "label": "Red", "type": "range", "options": [0, 255], "content": ["id_orba_led_15_red", 66, 32, 15] },
+            { "label": "Red Value", "type": "label", "content": ["id_orba_led_15_red_value", 66, 102, 15] },
+            { "label": "Green", "type": "range", "options": [0, 255], "content": ["id_orba_led_15_green", 66, 33, 15] },
+            { "label": "Green Value", "type": "label", "content": ["id_orba_led_15_green_value", 66, 103, 15] },
+            { "label": "Blue", "type": "range", "options": [0, 255], "content": ["id_orba_led_15_blue", 66, 34, 15] },
+            { "label": "Blue Value", "type": "label", "content": ["id_orba_led_15_blue_value", 66, 104, 15] }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Sequences",
+      "content": [
+        {
+          "label": "Sequence 00",
+          "content": [
+            { "label": "Step 1 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_00_00_code", 66, 67, 0, 0] },
+            { "label": "Step 2 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_00_01_code", 66, 67, 0, 1] },
+            { "label": "Step 3 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_00_02_code", 66, 67, 0, 2] },
+            { "label": "Step 4 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_00_03_code", 66, 67, 0, 3] }
+          ]
+        },
+        {
+          "label": "Sequence 01",
+          "content": [
+            { "label": "Step 1 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_01_00_code", 66, 67, 1, 0] },
+            { "label": "Step 2 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_01_01_code", 66, 67, 1, 1] },
+            { "label": "Step 3 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_01_02_code", 66, 67, 1, 2] },
+            { "label": "Step 4 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_01_03_code", 66, 67, 1, 3] }
+          ]
+        },
+        {
+          "label": "Sequence 02",
+          "content": [
+            { "label": "Step 1 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_02_00_code", 66, 67, 2, 0] },
+            { "label": "Step 2 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_02_01_code", 66, 67, 2, 1] },
+            { "label": "Step 3 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_02_02_code", 66, 67, 2, 2] },
+            { "label": "Step 4 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_02_03_code", 66, 67, 2, 3] }
+          ]
+        },
+        {
+          "label": "Sequence 03",
+          "content": [
+            { "label": "Step 1 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_03_00_code", 66, 67, 3, 0] },
+            { "label": "Step 2 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_03_01_code", 66, 67, 3, 1] },
+            { "label": "Step 3 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_03_02_code", 66, 67, 3, 2] },
+            { "label": "Step 4 Keycode", "type": "dropdown", "options": ["None", "TO(0)", "TO(1)", "TO(2)", "TO(3)", "Orba LED Clear", "Orba Select LED 00", "Orba Select LED 01", "Orba Select LED 02", "Orba Select LED 03", "Orba Select LED 04", "Orba Select LED 05", "Orba Select LED 06", "Orba Select LED 07", "Orba Select LED 08", "Orba Select LED 09", "Orba Select LED 10", "Orba Select LED 11", "Orba Select LED 12", "Orba Select LED 13", "Orba Select LED 14", "Orba Select LED 15", "Orba Color 00", "Orba Color 01", "Orba Color 02", "Orba Color 03", "Orba Color 04", "Orba Color 05", "Orba Color 06", "Orba Color 07", "Orba LED Toggle", "KC_A", "KC_B", "KC_C", "KC_1", "KC_ENTER", "KC_ESCAPE", "KC_TAB", "KC_BACKSPACE", "KC_SPACE", "KC_LEFT", "KC_RIGHT", "KC_UP", "KC_DOWN"], "content": ["id_orba_seq_03_03_code", 66, 67, 3, 3] }
+          ]
+        }
+      ]
+    }
+  ],
+  "layouts": {
+    "keymap": [
+      [{"w": 2, "h": 2 },"0,0", {"w": 2, "h": 2 },"0,1", {"w": 2, "h": 2 },"0,2", {"w": 2, "h": 2 },"0,3", { "x": 0.35 , "y": 0.5}, {"w": 2, "h": 2 },"0,4\n\n\n\n\n\n\n\n\ne0", { "x": 0.25 }, {"w": 2, "h": 2 },"1,4\n\n\n\n\n\n\n\n\ne1", { "x": 0.35 }, { "y": -0.5 }, { "y": 1 }],
+      [{"w": 2, "h": 2 },"1,0", {"w": 2, "h": 2 },"1,1", {"w": 2, "h": 2 },"1,2", {"w": 2, "h": 2 },"1,3", { "x": 0.35 }, { "y": 1 }],
+      [{"w": 2, "h": 2 },"2,0", {"w": 2, "h": 2 },"2,1", {"w": 2, "h": 2 },"2,2", {"w": 2, "h": 2 },"2,3", { "x": 0.475, "y": 0, "w": 4, "h": 4 }, "2,4\n\n\n\n\n\n\n\n\ne2", { "y": 0 }, { "y": 1 }],
+      [{"w": 2, "h": 2 },"3,0", {"w": 2, "h": 2 },"3,1", {"w": 2, "h": 2 },"3,2", {"w": 2, "h": 2 },"3,3"]
+    ]
+  }
+}
