@@ -2,6 +2,7 @@ bin/
 *.bin
 __pycache__/
 *.py[cod]
+/memo.txt
 assets/oled_frames/
 assets/*.gif
 assets/gifs/*.gif
