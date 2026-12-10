@@ -102,7 +102,7 @@ bash ./build.sh --langton-ant</code></pre>
       <li><strong>AutoFlash</strong> にチェックを入れます。</li>
       <li>KB16の左上キーを押しながらUSBケーブルを接続します。</li>
     </ol>
-    <p><code>build.sh</code> はリポジトリ直下の <code>qmk_firmware/</code> を使い、固定したQMKコミットに切り替えてビルドします。このフォルダーはGit管理対象外です。QMK本体やQMK CLIがまだない環境では、初回ビルド時にインターネット接続が必要です。GIFモードではPythonとPillowも使います。Pillowがない場合は、QMK MSYSで <code>python -m pip install pillow</code> を実行してください。</p>
+    <p><code>build.sh</code> はユーザーキャッシュの <code>~/.cache/orba-qmk/qmk_firmware/</code> を使い、固定したQMKコミットに切り替えてビルドします。QMK本体やQMK CLIがまだない環境では、初回ビルド時にインターネット接続が必要です。GIFモードではPythonとPillowも使います。Pillowがない場合は、QMK MSYSで <code>python -m pip install pillow</code> を実行してください。</p>
 
     <h2>表示モードと初期設定</h2>
     <p>ライフゲームはOLEDの左118×32ピクセルに表示し、右端10ピクセルを空けます。盤面の端は上下左右でつながり、Conwayのライフゲームのルールで更新します。開始時は約22%のセルを生存状態にし、各世代の開始時に生存率が12%未満なら8セル、12%以上20%未満なら5セル、20%以上42%以下なら2セルを追加します。42%を超えると追加しません。</p>

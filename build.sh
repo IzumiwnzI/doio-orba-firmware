@@ -7,7 +7,7 @@
 #
 # Requires: arm-none-eabi-gcc, dfu-util (apt), uv (for the qmk CLI).
 # Usage: ./build.sh [--life-game | --gif [gif-filename-in-assets/gifs] | --langton-ant]
-BIN_NAME="20261210_01_doio_kb16_rev2_orba_USBsuspend_LightOFF.bin"
+BIN_NAME="20261210_02_doio_kb16_rev2_orba_RefLocalQMKfirmware.bin"
 LARGE_ENCODER_RESOLUTION=4 # 4=1click1input, 2=1click2input : 4 is default
 OLED_MODE="lifegame"
 # OLED_MODE="gif"
@@ -20,7 +20,7 @@ QMK_PIN="f34bc9a6bc8934ade1b221bda23f5736caa72d73"   # pinned to a known-good QM
 SCRIPT_DIR="${0%/*}"
 if [ "$SCRIPT_DIR" = "$0" ]; then SCRIPT_DIR="."; fi
 HERE="$(cd "$SCRIPT_DIR" && pwd)"
-QMK_DIR="${QMK_DIR:-$HERE/qmk_firmware}"
+QMK_DIR="${QMK_DIR:-$HOME/.cache/orba-qmk/qmk_firmware}"
 PYTHON_BIN="${PYTHON_BIN:-$(command -v python3 || command -v python || printf '%s' '/c/QMK_MSYS/mingw64/bin/python.exe')}"
 
 POSITIONAL_ARGS=()
