@@ -20,7 +20,7 @@ bash ./build.sh --langton-ant
 2. **AutoFlash** にチェックを入れます。
 3. KB16の左上キーを押しながらUSBケーブルを接続します。
 
-QMK本体やQMK CLIをまだ取得していない環境では、初回ビルド時にインターネット接続が必要です。GIFモードではPythonとPillowも使います。Pillowがない場合は、QMK MSYSで `python -m pip install pillow` を実行してください。
+`build.sh` はリポジトリ直下の `qmk_firmware/` を使い、固定したQMKコミットに切り替えてビルドします。このフォルダーはGit管理対象外です。QMK本体やQMK CLIがまだない環境では、初回ビルド時にインターネット接続が必要です。GIFモードではPythonとPillowも使います。Pillowがない場合は、QMK MSYSで `python -m pip install pillow` を実行してください。
 
 ## 表示モードと初期設定
 

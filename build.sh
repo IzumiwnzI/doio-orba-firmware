@@ -17,10 +17,10 @@ GIF_NAME="test-pattern-right-inset-10px-8step-fill.gif"
 set -euo pipefail
 
 QMK_PIN="f34bc9a6bc8934ade1b221bda23f5736caa72d73"   # pinned to a known-good QMK master commit1111
-QMK_DIR="${QMK_DIR:-$HOME/.cache/orba-qmk/qmk_firmware}"
 SCRIPT_DIR="${0%/*}"
 if [ "$SCRIPT_DIR" = "$0" ]; then SCRIPT_DIR="."; fi
 HERE="$(cd "$SCRIPT_DIR" && pwd)"
+QMK_DIR="${QMK_DIR:-$HERE/qmk_firmware}"
 PYTHON_BIN="${PYTHON_BIN:-$(command -v python3 || command -v python || printf '%s' '/c/QMK_MSYS/mingw64/bin/python.exe')}"
 
 POSITIONAL_ARGS=()
